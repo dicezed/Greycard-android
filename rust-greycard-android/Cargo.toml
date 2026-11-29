@@ -1,0 +1,70 @@
+# Fork of https://github.com/jessolmstead/greycard
+# Root Cargo.toml updated to support both Desktop (Linux/macOS/Windows) and Android (aarch64-linux-android)
+[workspace]
+resolver = "2"
+members = [
+    "crates/greycard-core",
+    "crates/greycard-edit",
+    "crates/greycard-gpu",
+    "crates/greycard-viewport",
+    "crates/greycard-ai",
+    "crates/greycard-lens",
+    "crates/greycard-library",
+    "crates/greycard-slint",
+]
+
+[workspace.package]
+version = "0.4.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+repository = "https://github.com/jessolmstead/greycard"
+
+[workspace.dependencies]
+# Internal workspace crates
+greycard-core = { path = "crates/greycard-core" }
+greycard-edit = { path = "crates/greycard-edit" }
+greycard-gpu = { path = "crates/greycard-gpu" }
+greycard-viewport = { path = "crates/greycard-viewport" }
+greycard-ai = { path = "crates/greycard-ai" }
+greycard-lens = { path = "crates/greycard-lens" }
+greycard-library = { path = "crates/greycard-library" }
+
+# RAW decoding & DNG container writing (upstream rawler per CLAUDE.md)
+rawler = { version = "0.7", default-features = false }
+
+# GPU Compute & Viewport rendering (Vulkan primary on Android & Desktop, GLES3 fallback)
+wgpu = { version = "24.0", features = ["spirv", "wgsl"] }
+bytemuck = { version = "1.21", features = ["derive"] }
+raw-window-handle = "0.6"
+
+# Slint UI (GPL-3.0-only backend)
+slint = { version = "1.9", default-features = false, features = [
+    "std",
+    "compat-1-2",
+    "renderer-femtovg",
+    "renderer-winit-femtovg",
+] }
+slint-build = "1.9"
+
+# Local SQLite catalog index (bundled SQLite for Android NDK compatibility)
+rusqlite = { version = "0.33", features = ["bundled"] }
+
+# Serialization for .greycard sidecars & XMP metadata
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+toml = "0.8"
+quick-xml = { version = "0.37", features = ["serialize"] }
+
+# Concurrency & logging
+rayon = "1.10"
+parking_lot = "0.12"
+crossbeam-channel = "0.5"
+log = "0.4"
+thiserror = "2.0"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+panic = "unwind"
+strip = "none"

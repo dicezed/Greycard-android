@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">Greycard</string>
+    <string name="workspace_title">GREYCARD // RAW ENGINE (aarch64-linux-android)</string>
+    <string name="open_saf_folder">Mount RAW Folder (SAF)</string>
+    <string name="write_sidecar">Sync .greycard Sidecar</string>
+    <string name="export_dng_jpeg">Export Linear Rec.2020</string>
+    <string name="blueprint_inspector">NDK Port Blueprint &amp; Diagnostics</string>
+    <string name="cull_mode">Library / Cull</string>
+    <string name="develop_mode">Develop / Slint UI</string>
+    <string name="scope_parade">RGB Parade</string>
+    <string name="scope_waveform">Luma Waveform</string>
+    <string name="scope_vectorscope">Chroma Vectorscope</string>
+    <string name="scope_histogram">Rec.2020 Histogram</string>
+</resources>

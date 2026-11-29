@@ -1,0 +1,6 @@
+{
+  "name": "Greycard",
+  "description": "Android aarch64 NDK port of the open-source Greycard RAW photo editor (Rust, Slint UI, wgpu Vulkan/GLES, and SAF sidecar pipeline).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
