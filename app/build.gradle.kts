@@ -127,6 +127,17 @@ tasks.named("preBuild") {
   dependsOn("cargoNdkBuildGreycard")
 }
 
+// Copies the signed testing APK into /releases/greycard-android-debug.apk so that pushing
+// the repository to GitHub makes the APK directly downloadable from the repo tree.
+tasks.register<Copy>("copyApkToReleases") {
+  group = "distribution"
+  description = "Copies app-debug.apk to /releases/greycard-android-debug.apk for direct GitHub download"
+  dependsOn("assembleDebug")
+  from(layout.buildDirectory.file("outputs/apk/debug/app-debug.apk"))
+  into(File(rootProject.projectDir, "releases"))
+  rename("app-debug.apk", "greycard-android-debug.apk")
+}
+
 // Configure the Secrets Gradle Plugin to use .env and .env.example files
 // to match the convention used in Web projects.
 secrets {
